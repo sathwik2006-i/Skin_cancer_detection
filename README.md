@@ -80,11 +80,3 @@ skin-cancer-detection/
 ├── README.md
 └── requirements.txt
 ```
-
-## Notes about reported results
-
-The notebook calculates metrics from the dataset and model run at execution time. Do not copy a validation-accuracy figure from an earlier run into this README unless you can verify it from the corresponding saved training output. Results can vary with the dataset archive, class balance, random initialization, and runtime environment.
-
-## License and dataset terms
-
-The source code in this repository is provided for educational use. Check the dataset provider's license and usage terms before redistributing any images. Do not commit the dataset ZIP or extracted images to this GitHub repository.
