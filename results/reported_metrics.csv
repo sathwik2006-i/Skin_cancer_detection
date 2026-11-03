@@ -1,0 +1,26 @@
+experiment_or_section,report_page,model_attribution_in_report,metric,reported_value,notes
+Methodology 1,14,MobileNetV2 (as described in detailed results),Validation accuracy,approximately 84.5%,Narrative statement; not a verified ResNet50 result.
+Methodology 1,14,MobileNetV2 (as described in detailed results),Precision,0.85,Narrative classification-report value.
+Methodology 1,14,MobileNetV2 (as described in detailed results),Recall,0.83,Narrative classification-report value.
+Methodology 1,14,MobileNetV2 (as described in detailed results),F1-score,0.84,Narrative classification-report value.
+Methodology 1 summary,15,MobileNetV2 context,Training accuracy,80.1%,Conflicts with other Methodology 1 values in the report.
+Methodology 1 summary,15,MobileNetV2 context,Validation accuracy,71.5%,Conflicts with the approximately 84.5% narrative and 82% overall table.
+Methodology 1 summary,15,MobileNetV2 context,Training loss,0.4,As printed in summary table.
+Methodology 1 summary,15,MobileNetV2 context,Validation loss,0.7,As printed in summary table; conflicts with other values.
+Methodology 2,19,MobileNetV2 (as described in detailed results),Validation accuracy,85.8%,Narrative statement; not a verified ResNet50 result.
+Methodology 2,19,MobileNetV2 (as described in detailed results),Validation loss,approximately 0.26,Narrative statement.
+Methodology 2,19,MobileNetV2 (as described in detailed results),Precision,0.86,Narrative classification-report value.
+Methodology 2,19,MobileNetV2 (as described in detailed results),Recall,0.85,Narrative classification-report value.
+Methodology 2,19,MobileNetV2 (as described in detailed results),F1-score,0.85,Narrative classification-report value.
+Methodology comparison,20,MobileNetV2,Methodology 1 validation accuracy,84.5%,Comparison table value.
+Methodology comparison,20,MobileNetV2,Methodology 1 validation loss,0.28,Comparison table value.
+Methodology comparison,20,MobileNetV2,Methodology 1 F1-score,0.84,Comparison table value.
+Methodology comparison,20,MobileNetV2,Methodology 2 validation accuracy,85.8%,Comparison table value.
+Methodology comparison,20,MobileNetV2,Methodology 2 validation loss,0.26,Comparison table value.
+Methodology comparison,20,MobileNetV2,Methodology 2 F1-score,0.85,Comparison table value.
+Overall comparison,21-23,MobileNetV2 (common backbone stated on page 20),Methodology 1 validation accuracy,82%,Conflicts with 84.5% and 71.5% elsewhere.
+Overall comparison,21-23,MobileNetV2 (common backbone stated on page 20),Methodology 1 validation loss,0.31,As printed in overall comparison table.
+Overall comparison,21-23,MobileNetV2 (common backbone stated on page 20),Methodology 2 validation accuracy,71%,Conflicts with 85.8% and 71.5% elsewhere.
+Overall comparison,21-23,MobileNetV2 (common backbone stated on page 20),Methodology 2 validation loss,0.46,As printed in overall comparison table.
+Report chart 1,23,Not named on chart; shown in methodology comparison section,Final validation accuracy (chart footer),80.36%,Read from chart screenshot footer.
+Report chart 2,23,Not named on chart; shown in methodology comparison section,Final validation accuracy (chart footer),75.00%,"Read from chart screenshot footer; top status line shows val_accuracy 0.7857, another discrepancy."
