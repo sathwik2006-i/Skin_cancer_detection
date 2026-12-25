@@ -1,72 +1,298 @@
-# Skin Cancer Detection 
+🩺 Skin Cancer Detection Using Deep Learning
 
-A binary image-classification project that predicts whether a dermoscopic skin-lesion image belongs to the **Benign** or **Malignant** class.
+A deep learning-based image classification project that analyses dermoscopic skin-lesion images and classifies them into Benign or Malignant categories using Convolutional Neural Networks and Transfer Learning.
 
-This repository is organized from the Google Colab training code supplied for the project. It includes the notebook and setup instructions; **the image dataset is not included**.
+📌 Project Overview
 
-> **Important:** This is an academic deep-learning project, not a medical diagnostic device. Its predictions must not be used as a substitute for assessment by a qualified medical professional.
+Skin cancer is one of the major health concerns worldwide. Early identification of potentially malignant skin lesions is important for timely medical evaluation.
 
-## Model and training configuration
+This project explores deep learning techniques for automated skin-lesion image classification. It uses a MobileNetV2-based transfer learning approach to extract visual features and classify dermoscopic images into two categories.
 
-The notebook implements the supplied custom CNN using:
+The project also explores image enhancement, preprocessing and data augmentation techniques to improve image quality and model generalization.
 
-- Input image size: `128 × 128 × 3`
-- Classes: `Benign` and `Malignant`
-- Data split: 80% training and 20% validation
-- Preprocessing: pixel rescaling by `1/255`
-- Augmentation: rotation (`10°`), zoom (`0.1`), and horizontal flipping
-- Batch size: `16`
-- Optimizer: Adam, learning rate `2e-4`
-- Loss: categorical cross-entropy
-- Training: `50` epochs
-- Evaluation: accuracy, classification report, and confusion matrix
+⚠️ Disclaimer: This is an academic project developed for learning and experimentation. It is not a clinically validated medical diagnostic tool and cannot replace professional medical assessment.
 
-The architecture follows the code provided for this repository: convolution and max-pooling layers, two transposed-convolution layers, flattening, a dense layer, dropout, and a two-class softmax output.
+🎯 Objectives
 
-## Dataset
+Develop a deep learning model for binary skin-lesion classification.
 
-The project report describes the data as a Kaggle **Skin Data** collection derived from the ISIC 2018 skin-lesion data. It reports approximately 3,533 images: 1,760 benign and 1,773 malignant. The exact Kaggle listing URL was not included in the supplied project materials, so this repository does not claim a verified link to that particular archive.
+Apply transfer learning using pretrained CNN architectures.
 
-- [ISIC Challenge data portal](https://challenge.isic-archive.com/data/) — official ISIC data resource.
-- [Kaggle datasets](https://www.kaggle.com/datasets) — search for the specific *Skin Data* benign/malignant collection used in your experiment.
+Improve image consistency through preprocessing and augmentation.
 
-Download the dataset separately and prepare a ZIP file with this structure:
+Compare different image resolutions and dropout configurations.
 
-```text
+Evaluate model performance using standard classification metrics.
+
+📂 Dataset
+
+The project uses a Kaggle Skin Data collection derived from the ISIC 2018 skin-lesion dataset.
+
+Dataset Details
+
+Information
+
+Total Images
+
+Approximately 3,533
+
+Benign Images
+
+1,760
+
+Malignant Images
+
+1,773
+
+Training Split
+
+80%
+
+Validation Split
+
+20%
+
+Classification
+
+Binary
+
+Dataset Structure
+
 Skin_Data/
+│
 ├── Benign/
 │   ├── image1.jpg
 │   ├── image2.jpg
 │   └── ...
+│
 └── Malignant/
     ├── image1.jpg
     ├── image2.jpg
     └── ...
-```
 
-The notebook asks you to upload the ZIP file in Google Colab. Make sure the ZIP contains the `Skin_Data` folder at its top level.
+Dataset Resources:
 
-## Run in Google Colab
+ISIC Challenge Data Portal
 
-1. Open `notebooks/skin_cancer_detection.ipynb` in GitHub.
-2. Select **Open in Colab** (or upload the notebook to [Google Colab](https://colab.research.google.com/)).
-3. In Colab, select **Runtime → Change runtime type → T4 GPU** when GPU access is available. CPU execution is also possible but may be slower.
-4. Run the notebook cells from top to bottom.
-5. When prompted, upload the dataset ZIP containing `Skin_Data/Benign` and `Skin_Data/Malignant`.
-6. Review the training curves, validation accuracy, classification report, and confusion matrix produced by the notebook.
+Kaggle Datasets
 
-## Install dependencies locally
+The dataset is not included in this repository and must be downloaded separately.
 
-The notebook is designed for Google Colab because it uses `google.colab.files.upload`. The dependencies are listed in `requirements.txt`. To run the workflow outside Colab, replace the upload cell with a local ZIP path and ensure the extracted `Skin_Data` directory is available.
+🛠️ Technologies Used
 
-```bash
-python -m pip install -r requirements.txt
-```
+Technology
 
-## Repository structure
+Purpose
 
-```text
-skin-cancer-detection/
+Python
+
+Main programming language
+
+TensorFlow
+
+Deep learning framework
+
+Keras
+
+Neural network implementation
+
+MobileNetV2
+
+Transfer learning and feature extraction
+
+OpenCV
+
+Image processing
+
+NumPy
+
+Numerical computations
+
+Matplotlib
+
+Training visualization
+
+Seaborn
+
+Confusion matrix visualization
+
+Scikit-learn
+
+Model evaluation
+
+Google Colab
+
+Model training and experimentation
+
+⚙️ Project Methodology
+
+The project follows a sequence of image-processing and deep-learning operations.
+
+1. Dataset Preparation
+
+Download and extract the dermoscopic image dataset.
+
+Organize images into Benign and Malignant categories.
+
+Divide the dataset into training and validation subsets.
+
+2. Image Preprocessing
+
+The following preprocessing operations are explored:
+
+Resizing: Images are resized to a consistent input resolution.
+
+Normalization: Pixel values are scaled from 0–255 to 0–1.
+
+Data Augmentation: Rotation, zoom and horizontal flipping are applied to introduce image variations.
+
+3. Transfer Learning
+
+MobileNetV2 pretrained on ImageNet is used as the feature extraction backbone.
+
+The pretrained classification head is removed and replaced with custom classification layers for the binary skin-lesion classification task.
+
+4. Model Training
+
+The model is trained using the Adam optimizer and categorical cross-entropy loss function.
+
+Different configurations are explored by changing input image resolution and dropout regularization.
+
+5. Model Evaluation
+
+The trained models are evaluated using accuracy, precision, recall, F1-score and confusion matrices.
+
+🧪 Experimental Configurations
+
+Two experimental configurations are described in the project report.
+
+Parameters
+
+Methodology 1
+
+Methodology 2
+
+Architecture
+
+MobileNetV2
+
+MobileNetV2
+
+Input Resolution
+
+224 × 224
+
+128 × 128
+
+Dropout Rate
+
+0.3
+
+0.6
+
+Optimizer
+
+Adam
+
+Adam
+
+Learning Rate
+
+0.0002
+
+0.0001
+
+Epochs
+
+100
+
+100
+
+Batch Size
+
+16
+
+16
+
+Training Split
+
+80%
+
+80%
+
+Validation Split
+
+20%
+
+20%
+
+These experiments explore the trade-off between image resolution, computational requirements and model regularization.
+
+📊 Evaluation Metrics
+
+The project uses the following metrics to evaluate classification performance:
+
+Accuracy: Overall percentage of correctly classified images.
+
+Precision: Measures how many images predicted as malignant are actually malignant.
+
+Recall: Measures how many actual malignant images are correctly identified.
+
+F1-score: Harmonic mean of precision and recall.
+
+Confusion Matrix: Displays correct and incorrect predictions for both classes.
+
+Training and validation accuracy and loss curves are also used to understand model learning and potential overfitting.
+
+Reported Experimental Results
+
+The detailed experimental sections of the project report describe validation accuracy figures of approximately 84.5% for Methodology 1 and 85.8% for Methodology 2.
+
+Note: The report contains inconsistent accuracy values in its overall comparison section. These figures should therefore be treated as reported experimental results rather than independently verified final performance.
+
+✨ Image Enhancement Exploration
+
+The project report also explores ESRGAN (Enhanced Super-Resolution Generative Adversarial Network) as an image-enhancement concept.
+
+The objective is to improve lesion image clarity and make visual details such as texture and boundaries easier to distinguish.
+
+This is an exploratory methodology described in the report, not a claim of a fully implemented or independently evaluated ESRGAN pipeline.
+
+🚀 Running the Project
+
+The notebook is designed to run using Google Colab.
+
+Step 1: Clone the Repository
+
+git clone https://github.com/sathwik2006-i/Skin_cancer_detection.git
+
+cd Skin_cancer_detection
+
+Step 2: Install Dependencies
+
+pip install -r requirements.txt
+
+Step 3: Open the Notebook
+
+Open the following notebook:
+
+notebooks/skin_cancer_detection.ipynb
+
+You can upload it to Google Colab.
+
+Step 4: Prepare the Dataset
+
+Download the dataset and prepare the folder structure described above.
+
+Upload the dataset ZIP when prompted by the notebook.
+
+Step 5: Execute the Notebook
+
+Run the notebook cells in sequence to execute dataset preparation, training and evaluation.
+
+📁 Repository Structure
+
+Skin_cancer_detection/
 │
 ├── notebooks/
 │   └── skin_cancer_detection.ipynb
@@ -76,7 +302,35 @@ skin-cancer-detection/
 │   ├── reported_metrics.csv
 │   └── README.md
 │
+├── requirements.txt
 ├── .gitignore
-├── README.md
-└── requirements.txt
-```
+└── README.md
+
+Implementation note: The current notebook in this repository does not yet fully reproduce the MobileNetV2 experiments described in the project report. The methodology and experimental configurations above document the report; the notebook requires alignment before it can be considered a complete reproduction.
+
+🔮 Future Improvements
+
+Expand the dataset with more diverse skin-lesion images.
+
+Explore multiclass skin-lesion classification.
+
+Experiment with architectures such as ResNet50 and InceptionV3.
+
+Investigate lesion segmentation using U-Net.
+
+Explore explainable AI techniques to understand model predictions.
+
+Evaluate model generalization using independent datasets.
+
+Develop a user-friendly interface for image-based experimentation.
+
+👨‍💻 Author
+
+Sathwik Immadi
+
+B.Tech – Computer Science and Engineering
+Specialization: Artificial Intelligence and Machine Learning
+
+GitHub: sathwik2006-i
+
+⭐ If you find this project interesting, feel free to explore the repository and its methodology.
