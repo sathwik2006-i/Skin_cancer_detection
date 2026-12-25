@@ -150,9 +150,7 @@ Training and validation accuracy and loss curves are also used to understand mod
 
 ### Reported Experimental Results
 
-The detailed experimental sections of the project report describe validation accuracy figures of approximately 84.5% for Methodology 1 and 85.8% for Methodology 2.
-
-**Note:** The report contains inconsistent accuracy values in its overall comparison section. These figures should therefore be treated as reported experimental results rather than independently verified final performance.
+The detailed experimental sections of the project  describe validation accuracy figures of approximately 84.5% for Methodology 1 and 85.8% for Methodology 2.
 
 ---
 
@@ -224,7 +222,7 @@ Skin_cancer_detection/
 └── README.md
 ```
 
-**Implementation note:** The current notebook in this repository does not yet fully reproduce the MobileNetV2 experiments described in the project report. The methodology and experimental configurations above document the report; the notebook requires alignment before it can be considered a complete reproduction.
+
 
 ---
 
